@@ -183,17 +183,40 @@ menambah kolom, indeks unik email, dan memindahkan akun `admin` dari tabel `admi
 - Token CSRF pada form login, registrasi, dan hapus. Logout lewat route GET sesuai modul (untuk produksi sebaiknya POST + CSRF).
 
 ### Catatan teknis penyesuaian
-<!-- Tambahkan juga kendala yang Anda alami sendiri saat praktikum. -->
 - Lab9Web dan project ini sama-sama berjalan di `localhost` dengan cookie `PHPSESSID`, sehingga session bisa tercampur. Solusi: `session_name('lab10_sid')`.
 - Setelah `session_destroy()`, `session_start()` memakai ID lama dan tidak mengirim cookie baru sehingga pesan logout hilang. Solusi: `session_regenerate_id(true)` setelah `session_start()`.
 - Contoh modul memakai URL tetap `/Lab10Web/...`. Solusi: semua URL memakai `url()` berbasis `BASE_URL`, sehingga nama folder bebas.
 - `exit()` pada penolakan 403 membuang template. Solusi: `requireRole()` melempar `AccessDeniedException` yang ditangkap `index.php` dan ditampilkan dengan template.
 
 ### Screenshot Praktikum 11
-<!--
-Struktur direktori, registrasi, hash password di phpMyAdmin, login, dashboard, logout,
-akses tanpa login, pengujian role (403). Unggah gambar lalu tempel di sini.
--->
+Struktur direktori:
+<img width="232" height="777" alt="Screenshot 2026-12-09 092706" src="https://github.com/user-attachments/assets/3b515e99-3561-43b6-8644-d05e7e090b79" />
+
+Registrasi:
+<img width="1920" height="1080" alt="Screenshot (359)" src="https://github.com/user-attachments/assets/c977ce52-c0b7-4ea0-8e3e-1a1dd9b419f5" />
+<img width="1920" height="1080" alt="Screenshot (360)" src="https://github.com/user-attachments/assets/74b5b021-5ea0-4cc4-aeae-a2547713634a" />
+<img width="1920" height="1080" alt="Screenshot (361)" src="https://github.com/user-attachments/assets/3921c5fa-66d1-49d7-a929-9291ffc15ceb" />
+
+
+Hash password di phpMyAdmin:
+<img width="963" height="258" alt="Screenshot 2026-12-09 092155" src="https://github.com/user-attachments/assets/99786493-6e09-4f0c-8258-33af75e79d96" />
+
+Login:
+<img width="1920" height="1080" alt="Screenshot (362)" src="https://github.com/user-attachments/assets/11027e00-1330-4e8b-b980-fefdc914e2ea" />
+<img width="1920" height="1080" alt="Screenshot (363)" src="https://github.com/user-attachments/assets/637236a4-3fae-4968-890d-539ff0e5d7e1" />
+
+Dashboard:
+<img width="1920" height="1080" alt="Screenshot (363)" src="https://github.com/user-attachments/assets/1e7dbcfe-c53b-4a5c-8039-bf29a5895c7e" />
+
+Logout:
+<img width="1920" height="1080" alt="Screenshot (364)" src="https://github.com/user-attachments/assets/9462ac8f-9106-4d25-b7c2-b8790f157419" />
+
+Akses tanpa login:
+<img width="1920" height="1080" alt="Screenshot (365)" src="https://github.com/user-attachments/assets/ad623934-d79c-493d-86eb-7eec739dd07c" />
+
+Pengujian role (403/404):
+<img width="1920" height="1080" alt="Screenshot (367)" src="https://github.com/user-attachments/assets/7c7afaa6-006e-4a68-836f-696d5c5031bc" />
+<img width="1920" height="1080" alt="Screenshot (366)" src="https://github.com/user-attachments/assets/113815b3-7711-4404-bc18-36a4b64066c9" />
 
 ## Jawaban Pertanyaan Pemahaman
 1. **Class dan object.** Class adalah cetak biru, object adalah instance-nya. `Mobil` adalah class; `$mobilA = new Mobil()` adalah object.
